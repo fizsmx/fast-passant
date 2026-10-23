@@ -17,14 +17,26 @@ export interface RegisterUserResult {
 export async function hashPasswordSecurely(password: string): Promise<string> {
   const salted = `fast-passant-salt-v1:${password}`;
   if (typeof crypto !== "undefined" && crypto.subtle) {
-    const encoder = new TextEncoder();
-    const data = encoder.encode(salted);
-    const digest = await crypto.subtle.digest("SHA-256", data);
-    return Array.from(new Uint8Array(digest))
-      .map((b) => b.toString(16).padStart(2, "0"))
-      .join("");
+    try {
+      const encoder = new TextEncoder();
+      const data = encoder.encode(salted);
+      const digest = await crypto.subtle.digest("SHA-256", data);
+      return Array.from(new Uint8Array(digest))
+        .map((b) => b.toString(16).padStart(2, "0"))
+        .join("");
+    } catch {
+      // Fallback for non-HTTPS LAN origins where WebCrypto subtle may reject
+    }
   }
-  return `sha256_fallback_${Buffer.from(salted).toString("base64")}`;
+  // Browser-safe deterministic hash fallback (works on HTTP LAN IPs like 192.168.x.x)
+  let hash = 2166136261;
+  for (let i = 0; i < salted.length; i++) {
+    hash ^= salted.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  return `fp_hash_${(hash >>> 0).toString(16).padStart(8, "0")}_${btoa(
+    encodeURIComponent(salted)
+  )}`;
 }
 
 export class RegisterUserUseCase {

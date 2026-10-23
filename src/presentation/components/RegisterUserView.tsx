@@ -111,24 +111,24 @@ export const RegisterUserView: React.FC<RegisterUserViewProps> = ({
   };
 
   return (
-    <div className="max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
       {/* Left Column: Form */}
       <div className="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-8">
-        <div className="flex items-center gap-3 mb-6">
-          <div className="w-11 h-11 rounded-xl bg-orange-100 dark:bg-orange-950/80 text-orange-600 dark:text-orange-400 flex items-center justify-center">
-            <UserPlus className="w-6 h-6" />
+        <div className="flex items-center gap-3.5 mb-6">
+          <div className="w-11 h-11 rounded-xl bg-orange-100 dark:bg-orange-950/80 text-orange-600 dark:text-orange-400 flex items-center justify-center shrink-0">
+            <UserPlus className="w-5 h-5" />
           </div>
           <div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2.5">
               <h1 className="text-xl font-bold text-slate-900 dark:text-white">
                 Registrar Usuario
               </h1>
-              <span className="text-xs font-semibold px-2 py-0.5 rounded bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300">
+              <span className="text-xs font-semibold px-2 py-0.5 rounded-md bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 whitespace-nowrap">
                 SCRUM-44
               </span>
             </div>
-            <p className="text-sm text-slate-500 dark:text-slate-400">
-              Regístrate con tus datos académicos y correo oficial UNIFRANZ
+            <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+              Regístrate con tus datos académicos y correo institucional UNIFRANZ
             </p>
           </div>
         </div>
@@ -137,10 +137,10 @@ export const RegisterUserView: React.FC<RegisterUserViewProps> = ({
         {errorMessage && (
           <div
             role="alert"
-            className="mb-6 p-4 rounded-xl bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800/80 flex items-start gap-3 text-red-700 dark:text-red-300"
+            className="mb-6 p-4 rounded-xl bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-800/80 flex items-start gap-3 text-red-700 dark:text-red-300"
           >
             <AlertTriangle className="w-5 h-5 shrink-0 mt-0.5 text-red-600 dark:text-red-400" />
-            <div className="text-sm font-medium">{errorMessage}</div>
+            <div className="text-sm font-semibold">{errorMessage}</div>
           </div>
         )}
 
@@ -165,14 +165,14 @@ export const RegisterUserView: React.FC<RegisterUserViewProps> = ({
               </div>
             </div>
 
-            <div className="p-3 rounded-lg bg-white/80 dark:bg-slate-900/80 border border-emerald-200/80 dark:border-emerald-800/60 text-xs font-mono break-all">
+            <div className="p-3 rounded-lg bg-white/90 dark:bg-slate-900/90 border border-emerald-200/80 dark:border-emerald-800/60 text-xs font-mono break-all">
               <span className="text-slate-400 block mb-1 font-sans">
                 Enlace de activación enviado a {registrationResult.user.email}:
               </span>
               {registrationResult.activationUrl}
             </div>
 
-            <div className="flex items-center justify-between pt-1">
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
               <span className="text-xs font-medium">
                 Estado de cuenta:{" "}
                 {isActivatedDone || registrationResult.user.isActivated ? (
@@ -200,7 +200,7 @@ export const RegisterUserView: React.FC<RegisterUserViewProps> = ({
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-4" noValidate>
           <div>
             <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
               Nombre Completo
@@ -218,24 +218,44 @@ export const RegisterUserView: React.FC<RegisterUserViewProps> = ({
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
-                Correo Institucional
-              </label>
-              <div className="relative">
-                <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="est.nombre@unifranz.edu.bo"
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-orange-500"
-                />
-              </div>
+          <div>
+            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
+              Correo Institucional Oficial
+            </label>
+            <div className="relative">
+              <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="est.nombre.apellido@unifranz.edu.bo"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-orange-500"
+              />
             </div>
+          </div>
 
+          <div>
+            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
+              Carrera Universitaria
+            </label>
+            <div className="relative">
+              <BookOpen className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
+              <select
+                value={career}
+                onChange={(e) => setCareer(e.target.value as CareerName)}
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-orange-500"
+              >
+                {AVAILABLE_CAREERS.map((c) => (
+                  <option key={c} value={c}>
+                    {c}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
                 Código Estudiantil
@@ -250,28 +270,6 @@ export const RegisterUserView: React.FC<RegisterUserViewProps> = ({
                   placeholder="Ej. SIS-948201"
                   className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-orange-500"
                 />
-              </div>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="sm:col-span-2">
-              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
-                Carrera Universitaria
-              </label>
-              <div className="relative">
-                <BookOpen className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
-                <select
-                  value={career}
-                  onChange={(e) => setCareer(e.target.value as CareerName)}
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-orange-500"
-                >
-                  {AVAILABLE_CAREERS.map((c) => (
-                    <option key={c} value={c}>
-                      {c}
-                    </option>
-                  ))}
-                </select>
               </div>
             </div>
 
@@ -323,55 +321,56 @@ export const RegisterUserView: React.FC<RegisterUserViewProps> = ({
       {/* Right Column: Acceptance Criteria Quick-Test Panel */}
       <div className="lg:col-span-5 space-y-4">
         <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
-          <div className="flex items-center gap-2 text-slate-900 dark:text-white font-bold text-sm mb-3">
-            <ShieldCheck className="w-5 h-5 text-orange-500" />
+          <div className="flex items-center gap-2 text-slate-900 dark:text-white font-bold text-sm mb-2">
+            <ShieldCheck className="w-5 h-5 text-orange-500 shrink-0" />
             <span>Criterios de Aceptación (SCRUM-44)</span>
           </div>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">
-            Haz clic en cualquiera de los escenarios para autocompletar el
-            formulario y verificar el comportamiento exigido en Jira:
+          <p className="text-xs text-slate-500 dark:text-slate-400 mb-4 leading-relaxed">
+            Selecciona cualquiera de los escenarios para autocompletar el
+            formulario y probar las validaciones de negocio:
           </p>
 
-          <div className="space-y-2.5">
+          <div className="space-y-3">
             <button
               type="button"
               onClick={() => fillScenario("valid")}
-              className="w-full text-left p-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-emerald-400 dark:hover:border-emerald-600 bg-slate-50/70 dark:bg-slate-800/50 transition"
+              className="w-full text-left p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-emerald-400 dark:hover:border-emerald-600 bg-slate-50/70 dark:bg-slate-800/50 transition"
             >
-              <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 block">
+              <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 block mb-1">
                 1. Registro Académico Válido + Enlace de Activación
               </span>
-              <span className="text-[11px] text-slate-500 dark:text-slate-400">
-                Autocompleta con correo @unifranz.edu.bo nuevo y genera token de
-                activación.
+              <span className="text-xs text-slate-500 dark:text-slate-400 block leading-relaxed">
+                Autocompleta con correo <code>@unifranz.edu.bo</code> nuevo y
+                genera el enlace de activación.
               </span>
             </button>
 
             <button
               type="button"
               onClick={() => fillScenario("non-institutional")}
-              className="w-full text-left p-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-amber-400 dark:hover:border-amber-600 bg-slate-50/70 dark:bg-slate-800/50 transition"
+              className="w-full text-left p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-amber-400 dark:hover:border-amber-600 bg-slate-50/70 dark:bg-slate-800/50 transition"
             >
-              <span className="text-xs font-bold text-amber-600 dark:text-amber-400 block">
+              <span className="text-xs font-bold text-amber-600 dark:text-amber-400 block mb-1">
                 2. Rechazo de Dominio No Institucional
               </span>
-              <span className="text-[11px] text-slate-500 dark:text-slate-400">
-                Prueba con @gmail.com → Muestra: "Solo se permiten correos
-                institucionales válidos".
+              <span className="text-xs text-slate-500 dark:text-slate-400 block leading-relaxed">
+                Prueba con <code>@gmail.com</code> → Muestra:{" "}
+                <em>"Solo se permiten correos institucionales válidos"</em>.
               </span>
             </button>
 
             <button
               type="button"
               onClick={() => fillScenario("duplicate")}
-              className="w-full text-left p-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-red-400 dark:hover:border-red-600 bg-slate-50/70 dark:bg-slate-800/50 transition"
+              className="w-full text-left p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-red-400 dark:hover:border-red-600 bg-slate-50/70 dark:bg-slate-800/50 transition"
             >
-              <span className="text-xs font-bold text-red-600 dark:text-red-400 block">
+              <span className="text-xs font-bold text-red-600 dark:text-red-400 block mb-1">
                 3. Detección de Correo Ya Registrado
               </span>
-              <span className="text-[11px] text-slate-500 dark:text-slate-400">
-                Prueba con est.fisbertyasmani.chavez.ha@unifranz.edu.bo →
-                Muestra: "Este correo ya tiene una cuenta asociada".
+              <span className="text-xs text-slate-500 dark:text-slate-400 block leading-relaxed break-all">
+                Prueba con{" "}
+                <code>est.fisbertyasmani.chavez.ha@unifranz.edu.bo</code> →
+                Muestra: <em>"Este correo ya tiene una cuenta asociada"</em>.
               </span>
             </button>
           </div>
