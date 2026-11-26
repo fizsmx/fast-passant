@@ -4,6 +4,7 @@
 
 **University internship management platform (UNIFRANZ)** engineered with **Clean Architecture** (`domain`, `use-cases`, `infrastructure`, `presentation`), **React 18**, **TypeScript**, **Tailwind CSS**, and **Vitest** unit test coverage.
 
+[![CI](https://github.com/fizsmx/fast-passant/actions/workflows/ci.yml/badge.svg)](https://github.com/fizsmx/fast-passant/actions/workflows/ci.yml)
 [![React 18](https://img.shields.io/badge/React_18-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
